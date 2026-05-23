@@ -1,0 +1,181 @@
+/* src/components/Navbar.css */
+
+/* ── Sticky wrapper ── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: #1a4fa0;
+  width: 100%;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.nb-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+}
+
+/* ── Desktop links ── */
+.nb-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.nb-link {
+  display: block;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  padding: 15px 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s, color 0.18s;
+  border-bottom: 3px solid transparent;
+}
+
+.nb-link:hover,
+.nb-link--active {
+  background: rgba(255, 255, 255, 0.12);
+  border-bottom-color: #fff;
+}
+
+/* Button-style link (for dropdowns) */
+.nb-link--btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nb-caret {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* ── Dropdown ── */
+.nb-has-dropdown {
+  position: relative;
+}
+
+.nb-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  border: 1px solid #dbe8fb;
+  border-radius: 0 0 8px 8px;
+  min-width: 210px;
+  max-height: 320px;
+  overflow-y: auto;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  z-index: 999;
+  padding: 6px 0;
+}
+
+/* Scrollbar */
+.nb-dropdown::-webkit-scrollbar { width: 4px; }
+.nb-dropdown::-webkit-scrollbar-thumb { background: #c5d8f8; border-radius: 4px; }
+
+.nb-dropdown-item {
+  padding: 10px 18px;
+  font-size: 13.5px;
+  color: #1a4fa0;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.nb-dropdown-item:hover {
+  background: #e8f0fe;
+  color: #0f3380;
+}
+
+/* ── Hamburger ── */
+.nb-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.nb-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* ── Mobile menu ── */
+.nb-mobile {
+  background: #1a4fa0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 8px 0 12px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.nb-mobile-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 11px 20px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  background: none;
+  border: none;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.nb-mobile-link:hover,
+.nb-mobile-link--expand:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nb-mobile-sub {
+  background: rgba(0, 0, 0, 0.18);
+  padding: 4px 0;
+}
+
+.nb-mobile-sub-item {
+  padding: 9px 32px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.nb-mobile-sub-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .nb-links { display: none; }
+  .nb-hamburger { display: flex; }
+}
